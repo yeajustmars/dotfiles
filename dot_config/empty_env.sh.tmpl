@@ -47,6 +47,11 @@ fi
 
 LENA_COMPLETION="$HOME/.lena/completion.sh"
 if [ -f "$LENA_COMPLETION" ]; then
-  source $LENA_COMPLETION
+  source "$LENA_COMPLETION"
+fi
+
+OPENROUTER_CONFIG="$HOME/.config/openrouter.sh"
+if [ -f "$OPENROUTER_CONFIG" ]; then
+  source "$OPENROUTER_CONFIG"
 fi
 
