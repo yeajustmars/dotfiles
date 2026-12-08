@@ -26,28 +26,27 @@ export ST_PICKAXE_ENABLE_UNSAFE_EXPERIMENTAL_TECTONIC_FEATURES=true
 export PATH=$PATH:$ST_ROOT_DIR/.st-bin
 
 if [ -n "$ZSH_VERSION" ]; then
+  COMP_DIR="$HOME/.zsh/completions"
+  mkdir -p "$COMP_DIR"
+
   ST_DATA_COMPLETE_PATH_ZSH="$ST_ROOT_DIR/st-bin/st-data/completion-zsh.sh"
   if [ -f "$ST_DATA_COMPLETE_PATH_ZSH" ]; then
-    COMP_DIR="$HOME/.zsh/completions"
-    ZSH_PATH="$COMP_DIR/_st-data"
-    if [ ! -L "$ZSH_PATH" ]; then
-      mkdir -p "$COMP_DIR"
-      ln -sf "$ST_DATA_COMPLETE_PATH_ZSH" "$ZSH_PATH"
-    fi
-    typeset -U fpath
-    fpath=("$COMP_DIR" $fpath)
-    autoload -Uz compinit && compinit
+    ln -sf "$ST_DATA_COMPLETE_PATH_ZSH" "$COMP_DIR/_st-data"
   fi
+
+  LENA_COMPLETION="$HOME/.lena/completion.sh"
+  if [ -f "$LENA_COMPLETION" ]; then
+    ln -sf "$LENA_COMPLETION" "$COMP_DIR/_lena"
+  fi
+
+  typeset -U fpath
+  fpath=("$COMP_DIR" $fpath)
+  autoload -Uz compinit && compinit
 elif [ -n "$BASH_VERSION" ]; then
   ST_DATA_COMPLETE_PATH_BASH="$ST_ROOT_DIR/st-bin/st-data/completion-bash.sh"
   if [ -f "$ST_DATA_COMPLETE_PATH_BASH" ]; then
     source "$ST_DATA_COMPLETE_PATH_BASH"
   fi
-fi
-
-LENA_COMPLETION="$HOME/.lena/completion.sh"
-if [ -f "$LENA_COMPLETION" ]; then
-  source "$LENA_COMPLETION"
 fi
 
 OPENROUTER_CONFIG="$HOME/.config/openrouter.sh"
