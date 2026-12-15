@@ -7,6 +7,7 @@
 {
   imports = [
     ./displays.nix
+    ./keyboard.nix
     ./keybindings.nix
     ./screenshots.nix
     ./startup.nix
