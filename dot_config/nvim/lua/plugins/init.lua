@@ -18,16 +18,6 @@ return {
     version = '^9',
     lazy = false, -- This plugin is already lazy
   },
-
-
-  -- {
-  --   'rust-lang/rust.vim',
-  --   ft = "rust",
-  --   init = function ()
-  --     vim.g.rustfmt_autosave = 1
-  --   end
-  -- },
-
   {
     'mfussenegger/nvim-dap',
     config = function()
@@ -54,35 +44,14 @@ return {
 			require("dapui").setup()
 		end,
   },
-
-  -- {
-  --   'saecki/crates.nvim',
-  --   ft = {"toml"},
-  --   config = function()
-  --     require("crates").setup {
-  --       completion = {
-  --         cmp = {
-  --           enabled = true
-  --         },
-  --       },
-  --     }
-  --     require('cmp').setup.buffer({
-  --       sources = { { name = "crates" }}
-  --     })
-  --   end
-  -- },
-  -- test new blink
-  -- { import = "nvchad.blink.lazyspec" },
-
-  -- {
-  -- 	"nvim-treesitter/nvim-treesitter",
-  -- 	opts = {
-  -- 		ensure_installed = {
-  -- 			"vim", "lua", "vimdoc",
-  --      "html", "css"
-  -- 		},
-  -- 	},
-  -- },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    opts = {
+      ensure_installed = {
+        "vim", "lua", "vimdoc", "html", "css", "rust", "clojure", "python", "java"
+      },
+    },
+  },
   {
     "Olical/conjure",
     ft = { "clojure", "fennel" }, -- etc
