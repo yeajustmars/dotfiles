@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+THEMES_DIR="$HOME/.config/themes"
+GRID_THEME="$HOME/.config/rofi/grid-picker.rasi"
+ALL_MODE="${1:-}"
+
+declare -A WALL_MAP
+search_dirs=()
+
+if [ "$ALL_MODE" = "--all" ] || [ ! -f "$THEMES_DIR/.current" ]; then
+  for d in "$THEMES_DIR"/*/wallpapers; do
+    [ -d "$d" ] && search_dirs+=("$d")
+  done
+else
+  cur="$(cat "$THEMES_DIR/.current")"
+  [ -d "$THEMES_DIR/$cur/wallpapers" ] && search_dirs+=("$THEMES_DIR/$cur/wallpapers")
+fi
+
+[ "${#search_dirs[@]}" -gt 0 ] || exit 1
+
+entries=""
+while IFS= read -r img; do
+  theme_name="$(basename "$(dirname "$(dirname "$img")")")"
+  base="$(basename "$img")"
+  label="$([ "$ALL_MODE" = "--all" ] && echo "$theme_name / $base" || echo "$base")"
+  WALL_MAP["$label"]="$img"
+  entries+="$(printf '%s\0icon\x1f%s\n' "$label" "$img")"$'\n'
+done < <(
+  find "${search_dirs[@]}" -maxdepth 1 -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) \
+    2>/dev/null | sort
+)
+
+choice="$(printf '%s' "$entries" | rofi -dmenu -i -p "Wallpaper" -show-icons -theme "$GRID_THEME")"
+[ -n "$choice" ] || exit 0
+
+awww img "${WALL_MAP[$choice]}" --transition-type grow --transition-fps 60 --transition-duration 0.8

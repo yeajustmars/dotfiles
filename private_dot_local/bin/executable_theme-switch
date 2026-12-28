@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+THEMES_DIR="$HOME/.config/themes"
+GRID_THEME="$HOME/.config/rofi/grid-picker.rasi"
+
+first_wall() {
+  local dir="$1"
+  if [ -f "$dir/wall.set" ]; then
+    echo "$dir/wall.set"
+  else
+    find "$dir/wallpapers" -maxdepth 1 -type f \
+      \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) \
+      2>/dev/null | sort | head -n 1
+  fi
+}
+
+theme="${1:-}"
+if [ -z "$theme" ]; then
+  theme="$(
+    for dir in "$THEMES_DIR"/*/; do
+      [ -d "$dir" ] || continue
+      name="$(basename "$dir")"
+      thumb="$(first_wall "$dir")"
+      printf '%s\0icon\x1f%s\n' "$name" "$thumb"
+    done | rofi -dmenu -i -p "Theme" -show-icons -theme "$GRID_THEME"
+  )"
+fi
+
+[ -n "$theme" ] || exit 0
+src="$THEMES_DIR/$theme"
+[ -d "$src" ] || { echo "Theme not found: $theme" >&2; exit 1; }
+
+# Hyprland
+if [ -f "$src/hypr.lua" ]; then
+  cp "$src/hypr.lua" "$HOME/.config/hypr/appearance.lua"
+  hyprctl reload >/dev/null 2>&1 || true
+fi
+
+# Kitty (kitty.conf already includes theme.conf)
+if [ -f "$src/kitty.conf" ]; then
+  cp "$src/kitty.conf" "$HOME/.config/kitty/theme.conf"
+  pkill -SIGUSR1 kitty 2>/dev/null || true
+fi
+
+# Waybar (ensure ~/.config/waybar/style.css has: @import "theme.css";)
+if [ -f "$src/waybar.css" ]; then
+  mkdir -p "$HOME/.config/waybar"
+  cp "$src/waybar.css" "$HOME/.config/waybar/theme.css"
+  pkill -SIGUSR2 waybar 2>/dev/null || true
+fi
+
+# Rofi (ensure ~/.config/rofi/config.rasi has: @theme "theme.rasi")
+if [ -f "$src/rofi.rasi" ]; then
+  mkdir -p "$HOME/.config/rofi"
+  cp "$src/rofi.rasi" "$HOME/.config/rofi/theme.rasi"
+fi
+
+# Wallpaper
+wall="$(first_wall "$src")"
+if [ -n "$wall" ]; then
+  awww img "$wall" --transition-type grow --transition-fps 60 --transition-duration 0.8
+fi
+
+printf '%s\n' "$theme" > "$THEMES_DIR/.current"
