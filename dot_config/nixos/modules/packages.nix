@@ -2,51 +2,45 @@
 
 {
   environment.systemPackages = with pkgs; [
-    # Desktop / Wayland utilities
-    grim
-    hypridle
-    hyprlock
-    kanshi
-    kdePackages.dolphin
-    pciutils
-    slurp
-    waybar
-    wl-clipboard
-
-    # Terminals & shell
     alacritty
+    awww
+    babashka
+    brightnessctl
     btop
     chezmoi
-    ghostty
-    kitty
-    neovim
-    ripgrep
-    starship
-    tmux
-    tree
-    unzip
-
-    # Dev & cloud
-    babashka
+    chromium
     clang
+    cliphist
     clj-kondo
     clojure
     dig
     ffmpeg
     gcc
     gh
+    ghostty
+    gimp-with-plugins
     git
     git-lfs
+    gnumake
     gnupg
     go
+    google-chrome
     (google-cloud-sdk.withExtraComponents [
       google-cloud-sdk.components.gke-gcloud-auth-plugin
     ])
+    grim
+    hypridle
+    hyprlock
+    hyprpicker
     jdk21
+    jq
     jupyter
     k9s
-    kubectl
+    kanshi
+    kdePackages.dolphin
+    kitty
     kubecolor
+    kubectl
     kubernetes-helm
     leiningen
     libiconv
@@ -54,24 +48,32 @@
     luajit
     maven
     minikube
+    neovim
     nixd
     nodejs_24
     openssh
     openssl
+    pciutils
     pkg-config
+    playerctl
     postman
     redis
+    ripgrep
+    rofi
     rustup
-    sqlite
-
-    # Apps
-    chromium
-    gimp-with-plugins
-    google-chrome
     signal-desktop
     slack
+    slurp
     spicetify-cli
     spotify
+    sqlite
+    starship
+    tmux
+    tree
+    unzip
     vlc
+    waybar
+    wl-clipboard
+    wlogout
   ];
 }
