@@ -120,3 +120,11 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }), { descrip
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special(""), { description = "Toggle scratchpad" })
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special" }), { description = "Move to scratchpad" })
 hl.bind(mainMod .. " + ALT + S", hl.dsp.window.move({ workspace = "special", follow = false }), { description = "Move to scratchpad (silent)" })
+
+-- Theme/wallpaper switching --
+local bin = os.getenv("HOME") .. "/.local/bin"
+
+-- Theme & Wallpaper Switchers
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("pkill -x rofi || " .. bin .. "/theme-switch"), { description = "Select theme" })
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd("pkill -x rofi || " .. bin .. "/wallpaper-switch"), { description = "Select theme wallpaper" })
+hl.bind(mainMod .. " + ALT + W", hl.dsp.exec_cmd("pkill -x rofi || " .. bin .. "/wallpaper-switch --all"), { description = "Select any wallpaper" })
