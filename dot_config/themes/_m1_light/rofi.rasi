@@ -3,9 +3,9 @@
 * {
     main-bg:            #f2f5f8e6;
     main-fg:            #1b2230ff;
-    main-br:            #056b94ff;
-    main-ex:            #006e8aff;
-    select-bg:          #204996ff;
+    main-br:            #154d80ff;
+    main-ex:            #045b70ff;
+    select-bg:          #1b4b87ff;
     select-fg:          #f2f5f8ff;
     separatorcolor:     transparent;
     border-color:       transparent;
