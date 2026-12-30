@@ -20,7 +20,23 @@ end
 hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close focused window" })
 hl.bind("ALT + F4", hl.dsp.window.close(), { description = "Close focused window" })
 hl.bind(mainMod .. " + Delete", hl.dsp.exit(), { description = "Exit Hyprland session" })
-hl.bind(mainMod .. " + W", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle floating" })
+hl.bind(mainMod .. " + W", function()
+    local w = hl.get_active_window()
+    if not w then return end
+
+    if w.fullscreen ~= 0 then
+        hl.dispatch(hl.dsp.window.fullscreen_state({ window = w, internal = 0, client = 0, action = "set" }))
+    end
+
+    if w.floating then
+        if w.pinned then
+            hl.dispatch(hl.dsp.window.pin({ window = w }))
+        end
+        hl.dispatch(hl.dsp.window.float({ window = w, action = "unset" }))
+    else
+        hl.dispatch(hl.dsp.window.float({ window = w, action = "set" }))
+    end
+end, { description = "Toggle floating" })
 hl.bind(mainMod .. " + G", hl.dsp.group.toggle(), { description = "Toggle group" })
 hl.bind("SHIFT + F11", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }), { description = "Toggle fullscreen" })
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"), { description = "Lock screen" })

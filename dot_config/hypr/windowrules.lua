@@ -1,3 +1,10 @@
+-- Ignore maximize requests from apps (prevents terminals/apps opening full-workspace)
+hl.window_rule({
+    name = "suppress-maximize-events",
+    match = { class = ".*" },
+    suppress_event = "maximize",
+})
+
 -- Idle inhibit when fullscreen
 hl.window_rule({
     match = { class = "^(.*vlc.*)$|^(.*mpv.*)$|^(.*[Ss]potify.*)$" },

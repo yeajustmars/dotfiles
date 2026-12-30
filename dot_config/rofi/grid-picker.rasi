@@ -14,10 +14,10 @@ configuration {
 window {
     width: 72%;
     background-color: @bg;
-    border: 2px solid;
+    border: 1px solid;
     border-color: @accent;
-    border-radius: 12px;
-    padding: 18px;
+    border-radius: 5px;
+    padding: 5px;
 }
 
 mainbox {

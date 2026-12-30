@@ -73,4 +73,17 @@
       "org.freedesktop.impl.portal.Settings" = [ "gtk" ];
     };
   };
+
+  environment.systemPackages = with pkgs.kdePackages; [
+    breeze
+    breeze-icons
+    kconfig
+    plasma-integration
+  ];
+
+  environment.pathsToLink = [ "/share/color-schemes" ];
+
+  environment.sessionVariables = {
+    QT_QPA_PLATFORMTHEME = "kde";
+  };
 }

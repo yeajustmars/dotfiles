@@ -8,6 +8,7 @@ hl.config({
         kb_layout = "us",
         kb_variant = "altgr-intl",
     },
+    dwindle = { preserve_split = true }
 })
 
 hl.on("hyprland.start", function()
