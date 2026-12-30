@@ -56,6 +56,36 @@ if [ -f "$src/rofi.rasi" ]; then
   cp "$src/rofi.rasi" "$HOME/.config/rofi/theme.rasi"
 fi
 
+# Desktop / Browser light-dark mode
+scheme=""
+if [ -f "$src/hypr.lua" ]; then
+  scheme="$(sed -n 's/^local COLOR_SCHEME = "\([^"]*\)"/\1/p' "$src/hypr.lua" | head -n 1)"
+fi
+if [ -z "$scheme" ]; then
+  if [[ "${theme,,}" == *light* || "${theme,,}" == *latte* ]]; then
+    scheme="prefer-light"
+  else
+    scheme="prefer-dark"
+  fi
+fi
+dconf write /org/gnome/desktop/interface/color-scheme "'$scheme'"
+
+# Dolphin & KDE/Qt6 apps
+if [ "$scheme" = "prefer-light" ]; then
+  kwriteconfig6 --file "$HOME/.config/dolphinrc" --group UiSettings --key ColorScheme "BreezeLight"
+  kwriteconfig6 --file "$HOME/.config/kdeglobals" --group General --key ColorScheme "BreezeLight"
+  kwriteconfig6 --file "$HOME/.config/kdeglobals" --group Icons --key Theme "breeze"
+else
+  kwriteconfig6 --file "$HOME/.config/dolphinrc" --group UiSettings --key ColorScheme "BreezeDark"
+  kwriteconfig6 --file "$HOME/.config/kdeglobals" --group General --key ColorScheme "BreezeDark"
+  kwriteconfig6 --file "$HOME/.config/kdeglobals" --group Icons --key Theme "breeze-dark"
+fi
+
+# Neovim
+if [ -f "$src/nvim.theme" ]; then
+  cp "$src/nvim.theme" "$THEMES_DIR/.nvim-theme"
+fi
+
 # Wallpaper
 wall="$(first_wall "$src")"
 if [ -n "$wall" ]; then

@@ -1,0 +1,85 @@
+* {
+    main-bg:        #14161be6;
+    main-fg:        #e6edf3ff;
+    main-br:        #4c8c7fff;
+    main-ex:        #4c8c7fff;
+    select-bg:      #4c8c7fff;
+    select-fg:      #14161bff;
+    separatorcolor: transparent;
+    border-color:   transparent;
+}
+
+@import "theme.rasi"
+
+* {
+    background-color: transparent;
+    text-color:       @main-fg;
+}
+
+window {
+    width:            560px;
+    background-color: @main-bg;
+    border:           2px solid;
+    border-color:     @main-br;
+    border-radius:    12px;
+    padding:          16px;
+}
+
+mainbox {
+    spacing:          12px;
+    children:         [ inputbar, listview ];
+}
+
+inputbar {
+    padding:          10px 14px;
+    spacing:          10px;
+    border-radius:    8px;
+    border:           1px solid;
+    border-color:     @main-br;
+    children:         [ prompt, entry ];
+}
+
+prompt {
+    text-color:       @main-br;
+}
+
+entry {
+    placeholder:       "Search...";
+    placeholder-color: @main-fg;
+}
+
+listview {
+    columns:          1;
+    lines:            8;
+    spacing:          4px;
+    scrollbar:        false;
+    fixed-height:     false;
+}
+
+element {
+    padding:          8px 12px;
+    spacing:          10px;
+    border-radius:    8px;
+    orientation:      horizontal;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @main-fg;
+}
+
+element selected.normal {
+    background-color: @select-bg;
+    text-color:       @select-fg;
+}
+
+element-icon {
+    size:             24px;
+    vertical-align:   0.5;
+}
+
+element-text {
+    vertical-align:   0.5;
+    text-color:       inherit;
+}

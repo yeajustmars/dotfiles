@@ -1,0 +1,10 @@
+configuration {
+    modes:               "drun,window,filebrowser";
+    show-icons:          true;
+    drun-display-format: "{name}";
+    display-drun:        "Apps";
+    display-window:      "Windows";
+    display-filebrowser: "Files";
+}
+
+@theme "~/.config/rofi/launcher.rasi"
